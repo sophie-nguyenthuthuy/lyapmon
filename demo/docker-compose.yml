@@ -1,0 +1,33 @@
+# Conference demo stack: Airflow (standalone) + MLflow, with the demo DAG
+# mounted and lyapmon installed from the repo checkout.
+#
+#   docker compose -f demo/docker-compose.yml up
+#   Airflow UI: http://localhost:8080   (credentials printed in airflow logs)
+#   MLflow UI:  http://localhost:5001
+#
+# Then drive cycles:   ./demo/run_cycles.sh 20
+
+services:
+  airflow:
+    image: apache/airflow:2.10.4-python3.11
+    ports:
+      - "8080:8080"
+    environment:
+      AIRFLOW__CORE__LOAD_EXAMPLES: "false"
+      MLFLOW_TRACKING_URI: http://mlflow:5000
+      LYAPMON_DEMO_DIR: /opt/airflow/lyapmon-demo
+      _PIP_ADDITIONAL_REQUIREMENTS: "-e /opt/lyapmon mlflow-skinny"
+    volumes:
+      - ../:/opt/lyapmon
+      - ../examples/airflow_dag:/opt/airflow/dags
+      - demo-state:/opt/airflow/lyapmon-demo
+    command: standalone
+
+  mlflow:
+    image: ghcr.io/mlflow/mlflow:v2.19.0
+    ports:
+      - "5001:5000"
+    command: mlflow server --host 0.0.0.0 --backend-store-uri sqlite:///mlflow.db
+
+volumes:
+  demo-state:

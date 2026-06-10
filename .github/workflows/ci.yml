@@ -1,0 +1,41 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-version: ["3.10", "3.11", "3.12"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - run: pip install -e '.[dev,plot]'
+      - run: ruff check src tests
+      - run: pytest -q
+
+  dag-parses:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install -e . 'apache-airflow>=2.9,<3' mlflow-skinny
+      - run: |
+          export AIRFLOW_HOME=/tmp/airflow
+          airflow db migrate >/dev/null
+          python examples/airflow_dag/retrain_with_lyapunov.py
+          python -c "
+          from airflow.models import DagBag
+          bag = DagBag('examples/airflow_dag', include_examples=False)
+          assert not bag.import_errors, bag.import_errors
+          assert 'retrain_with_lyapunov' in bag.dags
+          print('DAG parses:', bag.dags['retrain_with_lyapunov'].task_ids)
+          "

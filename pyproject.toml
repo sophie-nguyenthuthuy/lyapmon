@@ -1,0 +1,45 @@
+[project]
+name = "lyapmon"
+version = "0.1.0"
+description = "Online Lyapunov-drift monitor for ML retraining loops: alert when the loop trends unstable, before eval metrics show it."
+readme = "README.md"
+license = { text = "Apache-2.0" }
+requires-python = ">=3.10"
+authors = [{ name = "Thuy Nguyen" }]
+keywords = ["mlops", "observability", "lyapunov", "drift", "retraining", "stability", "airflow", "mlflow"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: Apache Software License",
+    "Programming Language :: Python :: 3",
+    "Topic :: System :: Monitoring",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+dependencies = ["numpy>=1.24"]
+
+[project.optional-dependencies]
+mlflow = ["mlflow-skinny>=2.9"]
+airflow = ["apache-airflow>=2.7"]
+prometheus = ["prometheus-client>=0.19"]
+plot = ["matplotlib>=3.7"]
+dev = ["pytest>=8", "ruff>=0.4"]
+
+[project.scripts]
+lyapmon = "lyapmon.cli:main"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/lyapmon"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

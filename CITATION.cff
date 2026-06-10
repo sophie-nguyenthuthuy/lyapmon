@@ -1,0 +1,28 @@
+cff-version: 1.2.0
+message: "If you use lyapmon in your work, please cite it as below."
+type: software
+title: "lyapmon: online Lyapunov-drift monitoring for ML retraining loops"
+authors:
+  - given-names: Thuy
+    family-names: Nguyen
+abstract: >-
+  lyapmon treats an ML retraining pipeline as a closed-loop dynamical system
+  and monitors its stability online. Each retraining cycle it builds a state
+  vector from observables the pipeline already has, evaluates a Lyapunov
+  candidate V, and runs a calibrated test on the expected one-step drift
+  E[ΔV]. Sustained positive drift — the empirical contrapositive of the
+  Foster–Lyapunov criterion — fires an alert and, wired as an Airflow gate,
+  blocks auto-deployment before holdout eval metrics show the divergence.
+license: Apache-2.0
+repository-code: "https://github.com/sophie-nguyenthuthuy/lyapmon"
+version: 0.1.0
+date-released: 2026-06-10
+keywords:
+  - lyapunov
+  - mlops
+  - observability
+  - drift-detection
+  - retraining
+  - model-collapse
+  - stability
+  - airflow

@@ -1,5 +1,10 @@
 # lyapmon
 
+[![ci](https://github.com/sophie-nguyenthuthuy/lyapmon/actions/workflows/ci.yml/badge.svg)](https://github.com/sophie-nguyenthuthuy/lyapmon/actions/workflows/ci.yml)
+[![PyPI](https://img.shields.io/pypi/v/lyapmon)](https://pypi.org/project/lyapmon/)
+[![Python](https://img.shields.io/pypi/pyversions/lyapmon)](https://pypi.org/project/lyapmon/)
+[![License: Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-blue)](LICENSE)
+
 **Online Lyapunov-drift monitoring for ML retraining loops.**
 
 Your retraining DAG is a closed-loop dynamical system: the model shapes the
@@ -195,5 +200,25 @@ uv venv .venv && uv pip install -e '.[dev,plot]'
 .venv/bin/pytest
 .venv/bin/ruff check src tests
 ```
+
+See [CONTRIBUTING.md](CONTRIBUTING.md) for what makes a good PR (new state
+helpers, new orchestrator gates, detector invariants).
+
+## Citing
+
+If you use lyapmon in your work, please cite it ([CITATION.cff](CITATION.cff)):
+
+```bibtex
+@software{lyapmon,
+  author  = {Nguyen, Thuy},
+  title   = {lyapmon: online Lyapunov-drift monitoring for ML retraining loops},
+  url     = {https://github.com/sophie-nguyenthuthuy/lyapmon},
+  version = {0.1.0},
+  year    = {2026},
+  license = {Apache-2.0},
+}
+```
+
+## License
 
 Apache-2.0.

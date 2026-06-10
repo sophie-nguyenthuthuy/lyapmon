@@ -17,6 +17,12 @@ classifiers = [
 ]
 dependencies = ["numpy>=1.24"]
 
+[project.urls]
+Homepage = "https://github.com/sophie-nguyenthuthuy/lyapmon"
+Repository = "https://github.com/sophie-nguyenthuthuy/lyapmon"
+Issues = "https://github.com/sophie-nguyenthuthuy/lyapmon/issues"
+Changelog = "https://github.com/sophie-nguyenthuthuy/lyapmon/blob/main/CHANGELOG.md"
+
 [project.optional-dependencies]
 mlflow = ["mlflow-skinny>=2.9"]
 airflow = ["apache-airflow>=2.7"]

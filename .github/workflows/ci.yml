@@ -20,6 +20,20 @@ jobs:
       - run: ruff check src tests
       - run: pytest -q
 
+  package:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install build twine
+      - run: python -m build
+      - run: twine check dist/*
+      - run: |
+          pip install dist/*.whl
+          lyapmon simulate --feedback-gain 0.65 --cycles 60 | tail -3
+
   dag-parses:
     runs-on: ubuntu-latest
     steps:

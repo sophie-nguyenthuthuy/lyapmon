@@ -5,13 +5,29 @@
 #   Airflow UI: http://localhost:8080   (credentials printed in airflow logs)
 #   MLflow UI:  http://localhost:5001
 #
+# Ports clash with something local? Override:
+#   LYAPMON_AIRFLOW_PORT=8081 LYAPMON_MLFLOW_PORT=5002 docker compose ... up
+#
 # Then drive cycles:   ./demo/run_cycles.sh 20
 
 services:
+  # Named volumes mount root-owned; hand the state dir to the airflow user
+  # (uid 50000) before the webserver starts.
+  init-perms:
+    image: apache/airflow:2.10.4-python3.11
+    user: "0:0"
+    entrypoint: ""
+    command: bash -c "chown -R 50000:0 /opt/airflow/lyapmon-demo"
+    volumes:
+      - demo-state:/opt/airflow/lyapmon-demo
+
   airflow:
     image: apache/airflow:2.10.4-python3.11
+    depends_on:
+      init-perms:
+        condition: service_completed_successfully
     ports:
-      - "8080:8080"
+      - "${LYAPMON_AIRFLOW_PORT:-8080}:8080"
     environment:
       AIRFLOW__CORE__LOAD_EXAMPLES: "false"
       MLFLOW_TRACKING_URI: http://mlflow:5000
@@ -26,7 +42,7 @@ services:
   mlflow:
     image: ghcr.io/mlflow/mlflow:v2.19.0
     ports:
-      - "5001:5000"
+      - "${LYAPMON_MLFLOW_PORT:-5001}:5000"
     command: mlflow server --host 0.0.0.0 --backend-store-uri sqlite:///mlflow.db
 
 volumes:
